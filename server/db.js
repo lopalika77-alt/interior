@@ -4,8 +4,9 @@ import { fileURLToPath } from "node:url";
 import initSqlJs from "sql.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, "..", "data");
-const DB_FILE = path.join(DATA_DIR, "portal.sqlite");
+const DEFAULT_DATA_DIR = path.join(__dirname, "..", "data");
+const DB_FILE = path.resolve(process.env.PORTAL_DB_PATH || path.join(DEFAULT_DATA_DIR, "portal.sqlite"));
+const DATA_DIR = path.dirname(DB_FILE);
 
 let db = null;
 let SQL = null;

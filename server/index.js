@@ -17,7 +17,6 @@ import {
   createSession,
   getSessionUser,
   destroySession,
-  hashPassword,
 } from "./auth.js";
 import {
   PROJECTS,
@@ -37,6 +36,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+const PUBLIC_REGISTRATION_ENABLED = process.env.ALLOW_PUBLIC_REGISTRATION === "true";
+const SESSION_COOKIE_OPTIONS = {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: IS_PRODUCTION,
+  path: "/",
+};
 
 const app = express();
 app.disable("x-powered-by");
@@ -228,7 +235,14 @@ app.get("/api/content/:key", (req, res) => {
 });
 
 // ---------- auth ----------
+app.get("/api/auth/config", (_req, res) => {
+  res.json({ registrationEnabled: PUBLIC_REGISTRATION_ENABLED });
+});
+
 app.post("/api/auth/register", (req, res, next) => {
+  if (!PUBLIC_REGISTRATION_ENABLED) {
+    return res.status(503).json({ error: "Регистрация временно отключена" });
+  }
   try {
     const email = String(req.body?.email || "").trim().toLowerCase();
     const name = String(req.body?.name || "").trim();
@@ -240,10 +254,8 @@ app.post("/api/auth/register", (req, res, next) => {
     const user = registerUser({ email, name, password });
     const { token } = createSession(user.id);
     res.cookie("vs_session", token, {
-      httpOnly: true,
-      sameSite: "lax",
+      ...SESSION_COOKIE_OPTIONS,
       maxAge: 30 * 24 * 60 * 60 * 1000,
-      path: "/",
     });
     res.status(201).json({ user: publicUser(user) });
   } catch (error) {
@@ -260,10 +272,8 @@ app.post("/api/auth/login", (req, res) => {
   }
   const { token } = createSession(row.id);
   res.cookie("vs_session", token, {
-    httpOnly: true,
-    sameSite: "lax",
+    ...SESSION_COOKIE_OPTIONS,
     maxAge: 30 * 24 * 60 * 60 * 1000,
-    path: "/",
   });
   res.json({ user: publicUser(row) });
 });
@@ -271,7 +281,7 @@ app.post("/api/auth/login", (req, res) => {
 app.post("/api/auth/logout", (req, res) => {
   const token = getToken(req);
   destroySession(token);
-  res.clearCookie("vs_session", { path: "/" });
+  res.clearCookie("vs_session", SESSION_COOKIE_OPTIONS);
   res.json({ ok: true });
 });
 
@@ -615,26 +625,6 @@ app.post("/api/admin/content/reset", authOptional, requireAdmin, (_req, res) => 
     );
   }
   res.json({ ok: true });
-});
-
-// ---------- admin seed (local convenience) ----------
-app.post("/api/admin/seed", (req, res) => {
-  const secret = String(req.body?.secret || "");
-  if (secret !== (process.env.ADMIN_SEED_SECRET || "local-seed")) {
-    return res.status(403).json({ error: "Неверный секрет" });
-  }
-  const email = String(req.body?.email || "admin@vnutrenniy-svet.ru").toLowerCase();
-  const existing = get("SELECT id FROM users WHERE email = ?", [email]);
-  if (existing) {
-    run("UPDATE users SET role = 'admin' WHERE id = ?", [existing.id]);
-    return res.json({ ok: true, email, updated: true });
-  }
-  run("INSERT INTO users (email, name, password_hash, role) VALUES (?, ?, ?, 'admin')", [
-    email,
-    String(req.body?.name || "Администратор"),
-    hashPassword(String(req.body?.password || "admin12345")),
-  ]);
-  res.status(201).json({ ok: true, email });
 });
 
 // ---------- SPA fallback ----------

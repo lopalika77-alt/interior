@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
+import { spawn, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,13 +10,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..", "..");
 const PORT = 3123;
 const BASE = `http://127.0.0.1:${PORT}`;
+const TEST_ADMIN_EMAIL = "admin-test@example.invalid";
+const TEST_ADMIN_PASSWORD = "test-admin-password-2026";
 
 let child;
+let testDir;
 
-async function waitForServer() {
+async function waitForServer(base = BASE) {
   for (let i = 0; i < 60; i++) {
     try {
-      const res = await fetch(`${BASE}/api/health`);
+      const res = await fetch(`${base}/api/health`);
       if (res.ok) return;
     } catch {}
     await new Promise((r) => setTimeout(r, 250));
@@ -24,6 +29,7 @@ async function waitForServer() {
 
 function createClient() {
   let cookie = "";
+  let cookieHeader = "";
   return {
     get cookie() {
       return cookie;
@@ -40,6 +46,7 @@ function createClient() {
       const setCookie = res.headers.get("set-cookie");
       if (setCookie) {
         cookie = setCookie.split(";")[0];
+        cookieHeader = setCookie;
       }
       const text = await res.text();
       let json = null;
@@ -48,22 +55,50 @@ function createClient() {
       } catch {
         json = text;
       }
-      return { status: res.status, json };
+      return { status: res.status, json, cookieHeader };
     },
   };
 }
 
 test.before(async () => {
+  testDir = mkdtempSync(path.join(os.tmpdir(), "interior-api-test-"));
+  const dbPath = path.join(testDir, "portal.sqlite");
+  const adminSetup = spawnSync(process.execPath, ["tools/create-admin.js"], {
+    cwd: ROOT,
+    env: {
+      ...process.env,
+      PORTAL_DB_PATH: dbPath,
+      ADMIN_EMAIL: TEST_ADMIN_EMAIL,
+      ADMIN_NAME: "Тестовый администратор",
+      ADMIN_PASSWORD: TEST_ADMIN_PASSWORD,
+    },
+    encoding: "utf8",
+  });
+  assert.equal(adminSetup.status, 0, adminSetup.stderr || adminSetup.stdout);
+
   child = spawn(process.execPath, ["server/index.js"], {
     cwd: ROOT,
-    env: { ...process.env, PORT: String(PORT), HOST: "127.0.0.1" },
+    env: {
+      ...process.env,
+      PORT: String(PORT),
+      HOST: "127.0.0.1",
+      NODE_ENV: "production",
+      ALLOW_PUBLIC_REGISTRATION: "true",
+      PORTAL_DB_PATH: dbPath,
+    },
     stdio: "ignore",
   });
   await waitForServer();
 });
 
-test.after(() => {
-  if (child) child.kill();
+test.after(async () => {
+  if (child && child.exitCode === null && child.signalCode === null) {
+    await new Promise((resolve) => {
+      child.once("exit", resolve);
+      child.kill();
+    });
+  }
+  if (testDir) rmSync(testDir, { recursive: true, force: true });
 });
 
 test("health и bootstrap отвечают 200", async () => {
@@ -77,6 +112,56 @@ test("health и bootstrap отвечают 200", async () => {
   assert.ok(Array.isArray(data.styles));
 });
 
+test("в production регистрация выключена по умолчанию", async () => {
+  const disabledTestDir = mkdtempSync(path.join(os.tmpdir(), "interior-registration-test-"));
+  const port = PORT + 1;
+  const base = `http://127.0.0.1:${port}`;
+  const env = {
+    ...process.env,
+    PORT: String(port),
+    HOST: "127.0.0.1",
+    NODE_ENV: "production",
+    PORTAL_DB_PATH: path.join(disabledTestDir, "portal.sqlite"),
+  };
+  delete env.ALLOW_PUBLIC_REGISTRATION;
+  const server = spawn(process.execPath, ["server/index.js"], {
+    cwd: ROOT,
+    env,
+    stdio: "ignore",
+  });
+
+  try {
+    await waitForServer(base);
+    const config = await fetch(`${base}/api/auth/config`);
+    assert.equal(config.status, 200);
+    assert.deepEqual(await config.json(), { registrationEnabled: false });
+
+    const registration = await fetch(`${base}/api/auth/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "blocked@example.test", name: "Blocked", password: "secret123" }),
+    });
+    assert.equal(registration.status, 503);
+  } finally {
+    if (server.exitCode === null && server.signalCode === null) {
+      await new Promise((resolve) => {
+        server.once("exit", resolve);
+        server.kill();
+      });
+    }
+    rmSync(disabledTestDir, { recursive: true, force: true });
+  }
+});
+
+test("публичный endpoint создания администратора отсутствует", async () => {
+  const response = await fetch(`${BASE}/api/admin/seed`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret: "local-seed", email: "seed-test@example.test", password: "admin12345" }),
+  });
+  assert.equal(response.status, 404);
+});
+
 test("регистрация, вход и профиль", async () => {
   const client = createClient();
   const email = `user-${Date.now()}@example.ru`;
@@ -85,6 +170,7 @@ test("регистрация, вход и профиль", async () => {
     body: { email, name: "Тестовый Пользователь", password: "secret123" },
   });
   assert.equal(reg.status, 201);
+  assert.match(reg.cookieHeader, /;\s*Secure(?:;|$)/i);
   assert.equal(reg.json.user.email, email);
 
   const me = await client.request("/api/auth/me");
@@ -261,16 +347,9 @@ test("админка: гостю и клиенту запрещено", async ()
 
 test("админка: overview, смена статуса заявки, модерация отзыва, правка контента", async () => {
   const admin = createClient();
-  const email = `admin-${Date.now()}@example.ru`;
-  const seed = await admin.request("/api/admin/seed", {
-    method: "POST",
-    body: { secret: "local-seed", email, password: "admin12345", name: "Тест Админ" },
-  });
-  assert.ok(seed.status === 200 || seed.status === 201);
-
   const login = await admin.request("/api/auth/login", {
     method: "POST",
-    body: { email, password: "admin12345" },
+    body: { email: TEST_ADMIN_EMAIL, password: TEST_ADMIN_PASSWORD },
   });
   assert.equal(login.status, 200);
   assert.equal(login.json.user.role, "admin");

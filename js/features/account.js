@@ -12,6 +12,7 @@ export function initAccount({ onAuthChange } = {}) {
 
   let mode = "login";
   let user = null;
+  let registrationEnabled = false;
   let error = "";
   let busy = false;
 
@@ -83,6 +84,7 @@ export function initAccount({ onAuthChange } = {}) {
   };
 
   const renderForm = () => {
+    if (!registrationEnabled) mode = "login";
     const title = mode === "login" ? "Вход в личный кабинет" : "Регистрация";
     const submitLabel = mode === "login" ? "Войти" : "Создать аккаунт";
     const switchLabel =
@@ -126,8 +128,10 @@ export function initAccount({ onAuthChange } = {}) {
       disabled: busy ? true : undefined,
     });
 
-    const switchBtn = el("button", { type: "button", class: "text-link", text: switchLabel });
-    switchBtn.addEventListener("click", () => {
+    const switchBtn = registrationEnabled
+      ? el("button", { type: "button", class: "text-link", text: switchLabel })
+      : null;
+    switchBtn?.addEventListener("click", () => {
       mode = mode === "login" ? "register" : "login";
       error = "";
       render();
@@ -203,6 +207,12 @@ export function initAccount({ onAuthChange } = {}) {
         el("h2", { class: "auth-modal__title", id: "auth-modal-title", text: title }),
         closeBtn,
       ]),
+      !registrationEnabled
+        ? el("p", {
+            class: "section-lead",
+            text: "Создание аккаунтов временно отключено; восстановление пароля по email пока недоступно.",
+          })
+        : null,
       form,
     ]);
   };
@@ -215,7 +225,8 @@ export function initAccount({ onAuthChange } = {}) {
 
   const open = (nextMode = "login") => {
     if (!modal) return;
-    if (nextMode === "login" || nextMode === "register") mode = nextMode;
+    if (nextMode === "register" && !registrationEnabled) mode = "login";
+    else if (nextMode === "login" || nextMode === "register") mode = nextMode;
     error = "";
     render();
     openOverlay(modal, { trigger: headerBtn });
@@ -229,6 +240,15 @@ export function initAccount({ onAuthChange } = {}) {
     } else {
       open(trigger.dataset.openAuth || "login");
     }
+  });
+
+  authApi.config().then((res) => {
+    registrationEnabled = res.ok && res.data?.registrationEnabled === true;
+    if (!registrationEnabled && mode === "register") {
+      mode = "login";
+      error = "";
+    }
+    render();
   });
 
   // Initial session check

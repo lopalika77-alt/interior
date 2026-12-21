@@ -57,6 +57,7 @@ export const api = {
 
 // Auth
 export const authApi = {
+  config: () => api.get("/api/auth/config"),
   me: () => api.get("/api/auth/me"),
   register: (payload) => api.post("/api/auth/register", payload),
   login: (payload) => api.post("/api/auth/login", payload),
