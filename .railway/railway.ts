@@ -7,6 +7,7 @@ export default defineRailway(() => {
     start: "npm start",
     healthcheck: "/api/health",
     healthcheckTimeout: 300,
+    deploy: { sleepApplication: true },
     replicas: { "ams": 1 },
     volumeMounts: { "/data": interiorWebVolume },
   });
