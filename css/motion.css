@@ -1,0 +1,246 @@
+/* Hero arrival, scroll reveals and purposeful UI transitions */
+@keyframes hero-aperture {
+  from {
+    clip-path: inset(0 0 12% 0);
+    transform: scale(1.03);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-title-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-media {
+  animation: hero-aperture var(--dur-hero) var(--ease) both;
+}
+
+.hero-title {
+  animation: hero-title-rise 680ms 120ms var(--ease) both;
+}
+
+.hero-text {
+  animation: hero-title-rise 620ms 220ms var(--ease) both;
+}
+
+.hero-actions {
+  animation: hero-title-rise 580ms 300ms var(--ease) both;
+}
+
+@keyframes project-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+}
+
+.motion-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card.motion-card {
+  animation: project-arrive 440ms var(--ease) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.project-card__media img {
+  transition: transform 520ms var(--ease), filter 420ms var(--ease);
+}
+
+.project-card:hover .project-card__media img {
+  transform: scale(1.035);
+}
+
+/* Gentle editorial motion across the page */
+.project-card {
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.style-row {
+  transition: background-color var(--dur-base) var(--ease), padding-left var(--dur-base) var(--ease);
+}
+
+.style-row:hover {
+  padding-left: 10px;
+}
+
+.swatch-btn__chip {
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.swatch-btn:hover .swatch-btn__chip {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  border-color: rgba(255, 253, 248, 0.6);
+}
+
+.process-step {
+  transition: transform var(--dur-base) var(--ease), color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+
+.process-step:hover {
+  transform: translateX(6px);
+}
+
+.designer-card {
+  transition: transform var(--dur-base) var(--ease);
+}
+
+.designer-card:hover {
+  transform: translateY(-4px);
+}
+
+.faq-trigger {
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.faq-trigger:hover {
+  color: var(--olive-deep);
+}
+
+.faq-panel {
+  animation: faq-open 280ms var(--ease) both;
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.review-strip button,
+.article-row,
+.article-lead {
+  transition: transform var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease);
+}
+
+.review-strip button:hover,
+.article-row:hover {
+  transform: translateY(-2px);
+}
+
+.main-nav__link::after {
+  transition: transform var(--dur-base) var(--ease);
+}
+
+.btn {
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.chip {
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.chip:not(.chip--compact):not(.chip--compact-dark):hover {
+  transform: translateY(-1px);
+}
+
+/* Soft pulsing brand mark */
+.brand-mark::after {
+  animation: brand-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes brand-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 0.65;
+  }
+}
+
+/* Respect reduced motion for the new effects */
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover,
+  .style-row:hover,
+  .swatch-btn:hover .swatch-btn__chip,
+  .process-step:hover,
+  .designer-card:hover,
+  .review-strip button:hover,
+  .article-row:hover,
+  .btn:hover,
+  .chip:not(.chip--compact):not(.chip--compact-dark):hover {
+    transform: none !important;
+  }
+
+  .brand-mark::after {
+    animation: none;
+  }
+
+  .faq-panel {
+    animation: none;
+  }
+}
+
+.quick-finder:focus-within {
+  border-top-color: var(--olive-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-card.motion-card {
+    animation: none;
+  }
+
+  .project-card__media img {
+    transform: none !important;
+  }
+}

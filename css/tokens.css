@@ -1,0 +1,79 @@
+:root {
+  /* Core palette */
+  --color-graphite: #171817;
+  --color-slate: #41443f;
+  --color-paper: #f7f4ee;
+  --color-linen: #e8e3d9;
+  --color-stone: #cfc8bc;
+  --color-olive: #72785f;
+  --color-olive-deep: #4d5341;
+  --color-chalk: #fffdf8;
+  --color-error: #8e3027;
+  --color-error-bg: #f6e8e6;
+  --color-success-bg: #e7ebe2;
+
+  /* Semantic aliases */
+  --ink: var(--color-graphite);
+  --ink-soft: var(--color-slate);
+  --paper: var(--color-paper);
+  --linen: var(--color-linen);
+  --stone: var(--color-stone);
+  --olive: var(--color-olive);
+  --olive-deep: var(--color-olive-deep);
+  --white: var(--color-chalk);
+
+  /* Typography — Cyrillic-first editorial pair */
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "Golos Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Type scale */
+  --text-h1: clamp(2.6rem, 5.8vw, 5.25rem);
+  --text-h2: clamp(2rem, 3.6vw, 3.35rem);
+  --text-h3: clamp(1.3rem, 1.8vw, 1.7rem);
+  --text-lead: clamp(1.02rem, 1.2vw, 1.2rem);
+  --text-body: 1rem;
+  --text-ui: 0.875rem;
+  --text-meta: 0.8125rem;
+  --text-xs: 0.75rem;
+
+  /* Layout & spacing */
+  --container: 1320px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --header-height: 76px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-section-lg: clamp(72px, 9.5vw, 136px);
+  --space-section-md: clamp(64px, 7.5vw, 108px);
+  --space-section-sm: clamp(52px, 6vw, 84px);
+
+  /* Radii hierarchy */
+  --radius-media: 0px;
+  --radius-control: 2px;
+  --radius-pill: 999px;
+
+  /* Shadows — ONLY for floating layers */
+  --shadow-overlay: 0 22px 60px rgba(23, 24, 23, 0.24);
+  --shadow-widget: 0 14px 40px rgba(23, 24, 23, 0.18);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 460ms;
+  --dur-hero: 900ms;
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-header: 40;
+  --z-widget: 60;
+  --z-backdrop: 90;
+  --z-drawer: 100;
+  --z-modal: 110;
+  --z-toast: 140;
+}

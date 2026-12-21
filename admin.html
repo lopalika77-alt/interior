@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Админ-панель — Внутренний свет</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <header class="admin-header">
+      <div class="admin-container admin-header__inner">
+        <a class="brand" href="./" aria-label="На портал"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Внутренний свет</span></a>
+        <span class="admin-header__title">Админ-панель</span>
+        <div class="admin-header__tools">
+          <span id="admin-user" class="admin-user"></span>
+          <button type="button" class="btn btn--ghost btn--sm" id="admin-logout" hidden>Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-container admin-main" id="admin-root"></main>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./js/admin.js"></script>
+  </body>
+</html>

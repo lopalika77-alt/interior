@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ателье Внутренний свет — каталог проектов жилых пространств, стили с палитрами, команда дизайнеров, журнал, этапы работы и запись на консультацию."
+    />
+    <title>Внутренний свет — ателье дизайна интерьера</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/sections.css" />
+    <link rel="stylesheet" href="./css/motion.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+
+    <link rel="modulepreload" href="./js/core/store.js" />
+    <link rel="modulepreload" href="./js/data/indexes.js" />
+    <script defer src="./js/core/protocol-guard.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <div class="protocol-notice" id="file-protocol-notice" role="alert" hidden>
+      <strong>Интерактивы заблокированы режимом открытия файла.</strong>
+      Запустите <code>tools/start-portal.ps1</code> и откройте сайт на localhost:3000.
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Внутренний свет — на главную">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Внутренний свет</span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+          <a class="main-nav__link main-nav__mobile-only" href="#start">Подбор проектов</a>
+          <a class="main-nav__link" href="#projects">Проекты</a>
+          <a class="main-nav__link" href="#styles">Стили</a>
+          <a class="main-nav__link" href="#process">Этапы</a>
+          <a class="main-nav__link" href="#designers">Дизайнеры</a>
+          <a class="main-nav__link" href="#journal">Журнал</a>
+          <a class="main-nav__link" href="#reviews">Отзывы</a>
+          <a class="main-nav__link main-nav__mobile-only" href="#faq">Частые вопросы</a>
+          <a class="main-nav__link main-nav__mobile-only" href="#order">Записаться</a>
+          <button
+            type="button"
+            class="main-nav__link main-nav__mobile-only"
+            style="border:0;background:transparent;padding:0;text-align:left;"
+            data-open-drawer="favorites"
+          >
+            Мои заявки и избранное
+          </button>
+        </nav>
+
+        <div class="header-tools">
+          <button
+            type="button"
+            class="header-saved-btn"
+            data-open-drawer="favorites"
+            aria-label="Мои избранные проекты и заявки"
+          >
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4h12v16l-6-4-6 4V4z" />
+            </svg>
+            <span class="header-saved-btn__label">Моё</span>
+            <span class="count-badge" id="header-saved-badge" hidden>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="header-saved-btn header-account-btn"
+            data-open-auth="login"
+            id="header-account-btn"
+            aria-label="Войти в личный кабинет"
+          >
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0" />
+            </svg>
+            <span class="header-saved-btn__label" id="header-account-label">Войти</span>
+          </button>
+
+          <a class="header-cta" href="#order">Записаться</a>
+
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            aria-label="Открыть меню"
+          >
+            <span class="menu-toggle__bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-sentinel" id="hero-sentinel" aria-hidden="true"></div>
+
+        <div class="hero-media" aria-hidden="true">
+          <img
+            id="hero-image"
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=82"
+            alt=""
+            width="1600"
+            height="1067"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <div class="hero-shade"></div>
+        </div>
+
+        <div class="container hero-content">
+          <h1 class="hero-title" id="hero-title">Пространство, в котором живётся легко</h1>
+          <p class="hero-text">
+            Проектируем квартиры и частные дома под ваш ритм — от первой планировки
+            до живых образцов, света и авторского надзора.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--light" href="#start">Подобрать проекты</a>
+            <a class="btn btn--outline-light" href="#projects">Открыть каталог</a>
+          </div>
+        </div>
+
+        <div class="container hero-footer">
+          <span>Москва, Санкт-Петербург, Казань и онлайн</span>
+          <button
+            type="button"
+            class="hero-caption-btn"
+            data-hero-open-project="quiet-line"
+          >
+            Проект на экране: «Тихая линия», 84 м²
+          </button>
+        </div>
+      </section>
+
+      <!-- Portal entry: guided project discovery -->
+      <section class="quick-start" id="start" aria-labelledby="quick-start-title">
+        <div class="container quick-start__layout">
+          <div class="quick-start__intro">
+            <p class="quick-start__eyebrow">Ваш маршрут по ателье</p>
+            <h2 class="quick-start__title" id="quick-start-title">От задачи — к точному примеру</h2>
+            <p class="quick-start__text">
+              Укажите тип пространства и направление. Каталог сразу покажет проекты,
+              которые помогут собрать первые ориентиры.
+            </p>
+          </div>
+          <form class="quick-finder" id="quick-finder">
+            <div class="quick-finder__fields">
+              <div class="field">
+                <label class="field__label" for="finder-type">Что проектируем</label>
+                <select class="select" id="finder-type" name="type"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="finder-style">Какое настроение ближе</label>
+                <select class="select" id="finder-style" name="style"></select>
+              </div>
+            </div>
+            <div class="quick-finder__actions">
+              <button class="btn btn--primary" type="submit">Подобрать проекты</button>
+              <button class="quick-finder__saved" type="button" data-open-drawer="favorites">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h12v16l-6-4-6 4V4z" />
+                </svg>
+                Открыть моё пространство
+              </button>
+            </div>
+            <p class="quick-finder__note">Выбор сохранится в ссылке — к подборке можно вернуться позже.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 1. Extended Projects Catalog -->
+      <section class="section section--lg projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 class="section-title" id="projects-title">Каталог проектов</h2>
+            <p class="section-lead">
+              Реальные квартиры и дома с разбором планировки, сроками, палитрой материалов
+              и ориентиром бюджета. Откладывайте близкие решения в избранное.
+            </p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="catalog-toolbar__row">
+              <div
+                class="filter-group"
+                id="project-style-filters"
+                role="group"
+                aria-label="Фильтр проектов по стилю"
+              ></div>
+            </div>
+
+            <div class="catalog-controls">
+              <div class="search-box">
+                <svg class="icon icon--sm search-box__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.8-3.8" />
+                </svg>
+                <label class="sr-only" for="project-search">Поиск по проектам</label>
+                <input
+                  id="project-search"
+                  type="search"
+                  class="input"
+                  placeholder="Поиск: название, город, материал..."
+                />
+                <button
+                  type="button"
+                  class="search-box__clear"
+                  id="project-search-clear"
+                  aria-label="Очистить поиск"
+                  hidden
+                >
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+
+              <div>
+                <label class="sr-only" for="project-type-filter">Тип помещения</label>
+                <select id="project-type-filter" class="select"></select>
+              </div>
+              <div>
+                <label class="sr-only" for="project-area-filter">Площадь</label>
+                <select id="project-area-filter" class="select"></select>
+              </div>
+              <div>
+                <label class="sr-only" for="project-budget-filter">Бюджет</label>
+                <select id="project-budget-filter" class="select"></select>
+              </div>
+              <div>
+                <label class="sr-only" for="project-city-filter">Город</label>
+                <select id="project-city-filter" class="select"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-status-row">
+            <p class="catalog-count" id="project-count" role="status" aria-atomic="true"></p>
+            <div class="active-filters" id="active-filter-chips"></div>
+            <div>
+              <label class="sr-only" for="project-sort">Сортировка проектов</label>
+              <select id="project-sort" class="select" style="min-width: 220px;"></select>
+            </div>
+          </div>
+
+          <div class="project-grid" id="project-grid"></div>
+          <div id="project-empty" hidden></div>
+        </div>
+      </section>
+
+      <!-- 2. Styles Catalog -->
+      <section class="section section--lg section--deferred styles-section" id="styles" aria-labelledby="styles-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 class="section-title" id="styles-title">Стили и палитры</h2>
+            <p class="section-lead">
+              Стиль — точка опоры, а не ограничение. Нажмите на любой образец цвета,
+              чтобы скопировать HEX, или перейдите сразу к проектам нужного направления.
+            </p>
+          </div>
+          <div class="styles-table" id="styles-table"></div>
+        </div>
+      </section>
+
+      <!-- 3. Sequential Process Stages (01–05) -->
+      <section class="section section--sm section--deferred process-section" id="process" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-heading section-heading--compact">
+            <h2 class="section-title" id="process-title">Как строится работа</h2>
+            <p class="section-lead">
+              Пять последовательных этапов — от первой встречи до финального света.
+              Выберите этап, чтобы увидеть состав документов и ваше участие.
+            </p>
+          </div>
+          <div class="process-grid" id="process-grid" role="group" aria-label="Этапы проектирования"></div>
+          <div class="process-detail" id="process-detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 4. Designers -->
+      <section class="section section--deferred designers-section" id="designers" aria-labelledby="designers-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 class="section-title" id="designers-title">Дизайнеры</h2>
+            <p class="section-lead">
+              С вашим проектом работает один ведущий специалист от эскиза до приёмки.
+              Раскройте полку работ любого дизайнера или запишитесь к нему напрямую.
+            </p>
+          </div>
+          <div class="designer-grid" id="designer-grid"></div>
+          <div class="designer-shelf" id="designer-shelf" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 5. Journal / Blog -->
+      <section class="section section--deferred journal-section" id="journal" aria-labelledby="journal-title">
+        <div class="container">
+          <div class="section-heading section-heading--compact">
+            <h2 class="section-title" id="journal-title">Журнал ателье</h2>
+            <p class="section-lead">
+              Спокойные практические разборы про свет, материалы, планировки и честную смету ремонта.
+            </p>
+          </div>
+
+          <div class="journal-toolbar">
+            <div class="filter-group" id="journal-categories" role="group" aria-label="Рубрики журнала"></div>
+            <div class="search-box">
+              <svg class="icon icon--sm search-box__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.8-3.8" />
+              </svg>
+              <label class="sr-only" for="journal-search">Поиск по журналу</label>
+              <input id="journal-search" type="search" class="input" placeholder="Поиск по статьям..." />
+              <button
+                type="button"
+                class="search-box__clear"
+                id="journal-search-clear"
+                aria-label="Очистить поиск по журналу"
+                hidden
+              >
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="journal-layout" id="journal-layout"></div>
+          <div id="journal-empty" hidden></div>
+        </div>
+      </section>
+
+      <!-- 6. Reviews -->
+      <section class="section section--deferred reviews-section" id="reviews" aria-labelledby="reviews-title">
+        <div class="container">
+          <div class="section-heading section-heading--compact">
+            <h2 class="section-title" id="reviews-title">Истории владельцев</h2>
+            <p class="section-lead">
+              Отзывы привязаны к конкретным проектам: можно отфильтровать по типу жилья
+              или стилю и сразу открыть разбор квартиры.
+            </p>
+          </div>
+
+          <div class="reviews-filters">
+            <div>
+              <label class="sr-only" for="review-type-filter">Фильтр отзывов по типу</label>
+              <select id="review-type-filter" class="select"></select>
+            </div>
+            <div>
+              <label class="sr-only" for="review-style-filter">Фильтр отзывов по стилю</label>
+              <select id="review-style-filter" class="select"></select>
+            </div>
+          </div>
+
+          <div class="review-featured" id="review-featured"></div>
+          <div class="review-strip" id="review-strip"></div>
+          <div id="review-empty" hidden></div>
+
+          <div class="review-compose" id="review-compose">
+            <h3 class="review-compose__title">Оставить отзыв</h3>
+            <p class="section-lead">
+              Расскажите о работе с ателье — отзыв появится в этом разделе и в карточке проекта.
+            </p>
+            <form class="review-form" id="review-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="review-author">Имя</label>
+                  <input class="input" id="review-author" name="author" type="text" placeholder="Как вас подписать" required />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="review-project">Проект (необязательно)</label>
+                  <select class="select" id="review-project" name="projectId"></select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="review-text">Отзыв</label>
+                <textarea class="textarea" id="review-text" name="text" rows="3" placeholder="Что понравилось, что было важно в работе" required></textarea>
+              </div>
+              <div class="review-form__actions">
+                <button type="submit" class="btn btn--primary">Отправить отзыв</button>
+                <span class="field-error" id="review-form-error" role="alert"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ Accordion -->
+      <section class="section section--sm section--deferred faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-layout">
+          <div class="faq-aside">
+            <h2 class="section-title" id="faq-title">Частые вопросы</h2>
+            <p class="section-lead">
+              Не нашли ответ на свой вопрос? Напишите нам напрямую или откройте локального
+              помощника в правом нижнем углу.
+            </p>
+            <div class="faq-categories" id="faq-categories" role="group" aria-label="Категории вопросов"></div>
+            <div>
+              <button type="button" class="text-link" data-open-assistant="true">
+                Спросить консультанта
+              </button>
+            </div>
+          </div>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- 8. Multi-step Order Form -->
+      <section class="section section--lg section--deferred order-section" id="order" aria-labelledby="order-title">
+        <div class="container order-grid">
+          <div class="order-copy">
+            <h2 class="section-title" id="order-title">Расскажите о вашем пространстве</h2>
+            <p class="section-lead">
+              Три коротких шага займут пару минут. Заявка сразу попадёт менеджеру ателье,
+              а её статус можно отслеживать в личном кабинете.
+            </p>
+
+            <div class="order-saved-note" id="order-favorites-note" hidden></div>
+
+            <div class="order-contacts">
+              <a href="tel:+74950000000">+7 495 000-00-00</a>
+              <a href="mailto:hello@vnutrenniy-svet.ru">hello@vnutrenniy-svet.ru</a>
+            </div>
+          </div>
+
+          <div class="order-card" id="order-card" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="#top">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span class="brand-name">Внутренний свет</span>
+            </a>
+            <p class="footer-desc">
+              Ателье интерьерного дизайна. Проектируем спокойные жилые пространства
+              в Москве, Санкт-Петербурге, Казани и онлайн.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Разделы</h2>
+            <ul class="footer-links">
+              <li><a href="#projects">Каталог проектов</a></li>
+              <li><a href="#styles">Стили и палитры</a></li>
+              <li><a href="#process">Этапы работы</a></li>
+              <li><a href="#designers">Команда</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Полезное</h2>
+            <ul class="footer-links">
+              <li><a href="#journal">Журнал ателье</a></li>
+              <li><a href="#reviews">Отзывы владельцев</a></li>
+              <li><a href="#faq">Частые вопросы</a></li>
+              <li><a href="#order">Оставить заявку</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Ваше пространство</h2>
+            <ul class="footer-links">
+              <li><button type="button" class="text-link text-link--on-dark" data-open-drawer="favorites">Избранные проекты</button></li>
+              <li><button type="button" class="text-link text-link--on-dark" data-open-drawer="requests">Мои заявки</button></li>
+              <li><button type="button" class="text-link text-link--on-dark" data-open-assistant="true">Консультант</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Личный кабинет: избранное, заявки и диалог консультанта синхронизируются с сервером портала.</span>
+          <a href="#top">Наверх</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared overlays -->
+    <div class="overlay-backdrop" id="overlay-backdrop" hidden></div>
+
+    <div
+      class="modal"
+      id="detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+      tabindex="-1"
+      hidden
+    ></div>
+
+    <aside
+      class="drawer"
+      id="saved-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Избранное и заявки"
+      tabindex="-1"
+      hidden
+    ></aside>
+
+    <!-- Auth modal -->
+    <div
+      class="modal modal--narrow"
+      id="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+      tabindex="-1"
+      hidden
+    ></div>
+
+    <!-- Floating consultant -->
+    <div id="assistant-root"></div>
+
+    <!-- Toast live region -->
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

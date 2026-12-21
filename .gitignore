@@ -1,0 +1,9 @@
+node_modules/
+data/*.sqlite
+data/*.sqlite-*
+.idea/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]

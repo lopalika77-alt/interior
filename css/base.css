@@ -1,0 +1,222 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Hidden attribute must always win over component display rules (flex/grid).
+   Without this, hidden modals/drawers/panels stay laid out and intercept clicks. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: var(--gutter);
+  z-index: 1000;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--radius-control);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  transition: top var(--dur-fast) var(--ease);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: min(calc(100% - var(--gutter) * 2), var(--container));
+  margin: 0 auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-section-md);
+}
+
+.section[id] {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.section--lg {
+  padding-block: var(--space-section-lg);
+}
+
+.section--sm {
+  padding-block: var(--space-section-sm);
+}
+
+/* Below-the-fold rendering optimization (never apply to hero) */
+.section--deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: clamp(20px, 5vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
+}
+
+.section-heading--compact {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+
+.section-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--sm {
+  width: 15px;
+  height: 15px;
+}
+
+.icon--lg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Image fallback placeholder when external image fails */
+.media-fallback {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, rgba(114, 120, 95, 0.16), rgba(207, 200, 188, 0.35)),
+    var(--linen);
+  color: var(--ink-soft);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.media-fallback::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(23, 24, 23, 0.14);
+  pointer-events: none;
+}
+
+.media-fallback__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  max-width: 24ch;
+}
+
+.media-fallback__meta {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--olive-deep);
+}

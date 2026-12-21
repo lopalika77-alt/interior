@@ -1,0 +1,19 @@
+{
+  "name": "vnutrenniy-svet-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Внутренний свет — портал ателье интерьерного дизайна",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test server/tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "sql.js": "^1.17.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
